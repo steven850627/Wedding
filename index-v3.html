@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Gallery</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background-color: #FAF8F5;
+      margin: 0;
+      padding: 2rem 1rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2rem;
+    }
+
+    .photo-card {
+      width: 100%;
+      max-width: 1120px;
+      cursor: pointer;
+    }
+
+    .photo-card img {
+      width: 100%;
+      height: auto;
+      display: block;
+      border-radius: 4px;
+      box-shadow: 0 8px 28px rgba(0, 0, 0, 0.08);
+    }
+
+    /* 燈箱全螢幕瀏覽 */
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.94);
+      display: none;
+      justify-content: center;
+      align-items: center;
+      z-index: 1000;
+      padding: 1rem;
+    }
+
+    .lightbox.active {
+      display: flex;
+    }
+
+    .lightbox-img {
+      max-width: 96vw;
+      max-height: 92vh;
+      object-fit: contain;
+    }
+
+    .lb-btn {
+      position: absolute;
+      background: rgba(255, 255, 255, 0.12);
+      color: #FFFFFF;
+      border: none;
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      font-size: 1.5rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .lb-btn:hover {
+      background: rgba(255, 255, 255, 0.25);
+    }
+
+    .lb-close { top: 18px; right: 20px; }
+    .lb-prev { left: 16px; top: 50%; transform: translateY(-50%); }
+    .lb-next { right: 16px; top: 50%; transform: translateY(-50%); }
+  </style>
+</head>
+<body>
+
+  <div class="photo-card" onclick="openLightbox(0)">
+    <img src="photo1.jpeg" alt="" loading="lazy">
+  </div>
+  <div class="photo-card" onclick="openLightbox(1)">
+    <img src="photo2.jpeg" alt="" loading="lazy">
+  </div>
+  <div class="photo-card" onclick="openLightbox(2)">
+    <img src="photo3.jpeg" alt="" loading="lazy">
+  </div>
+  <div class="photo-card" onclick="openLightbox(3)">
+    <img src="photo4.jpeg" alt="" loading="lazy">
+  </div>
+
+  <div class="lightbox" id="lightbox">
+    <button class="lb-btn lb-close" onclick="closeLightbox()" aria-label="Close">&times;</button>
+    <button class="lb-btn lb-prev" onclick="changeSlide(-1)" aria-label="Previous">&#8249;</button>
+    <img class="lightbox-img" id="lb-img" src="" alt="">
+    <button class="lb-btn lb-next" onclick="changeSlide(1)" aria-label="Next">&#8250;</button>
+  </div>
+
+  <script>
+    const photos = [
+      "photo1.jpeg",
+      "photo2.jpeg",
+      "photo3.jpeg",
+      "photo4.jpeg"
+    ];
+
+    const lightboxEl = document.getElementById("lightbox");
+    const lbImg = document.getElementById("lb-img");
+    let currentIndex = 0;
+
+    function openLightbox(index) {
+      currentIndex = index;
+      lbImg.src = photos[currentIndex];
+      lightboxEl.classList.add("active");
+    }
+
+    function closeLightbox() {
+      lightboxEl.classList.remove("active");
+    }
+
+    function changeSlide(step) {
+      currentIndex = (currentIndex + step + photos.length) % photos.length;
+      lbImg.src = photos[currentIndex];
+    }
+
+    document.addEventListener("keydown", (e) => {
+      if (!lightboxEl.classList.contains("active")) return;
+      if (e.key === "Escape") closeLightbox();
+      if (e.key === "ArrowLeft") changeSlide(-1);
+      if (e.key === "ArrowRight") changeSlide(1);
+    });
+
+    lightboxEl.addEventListener("click", (e) => {
+      if (e.target === lightboxEl) closeLightbox();
+    });
+  </script>
+</body>
+</html>
